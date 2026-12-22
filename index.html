@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vista Land Elite | Sapphire Team FTR Division</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0e0e11;
+      color: #f3f4f6;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .glass-card {
+      background: rgba(24, 24, 29, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .sapphire-glow {
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ================= PASSWORD & REGISTRATION GATE ================= -->
+  <div id="auth-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0d] p-4">
+    <div class="w-full max-w-md glass-card rounded-2xl p-8 sapphire-glow">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-2">Vista Land Elite International</p>
+        <h1 class="font-serif-display text-3xl text-white">Sapphire Team <span class="italic text-blue-400">FTR</span></h1>
+        <p class="text-sm text-gray-400 mt-2">Authorized Division Access Only</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-white/10 mb-6">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-medium text-blue-400 border-b-2 border-blue-400 transition">
+          Division Login
+        </button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-medium text-gray-400 border-b-2 border-transparent hover:text-gray-200 transition">
+          Member Register
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Email or Member ID</label>
+          <input id="login-email" type="text" required placeholder="member@vistalandelite.ph"
+            class="w-full px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Password / Division Passcode</label>
+          <input id="login-password" type="password" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm" />
+        </div>
+        <p id="login-error" class="text-xs text-rose-400 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition">
+          Enter Division Portal
+        </button>
+        <p class="text-[11px] text-center text-gray-500 pt-1">
+          Demo Division Passcode: <span class="text-gray-300 font-mono">SAPPHIRE-FTR-2026</span>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Full Name</label>
+          <input id="reg-name" type="text" required placeholder="Juan Dela Cruz"
+            class="w-full px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Email Address</label>
+          <input id="reg-email" type="email" required placeholder="juan@example.com"
+            class="w-full px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Create Password</label>
+          <input id="reg-password" type="password" required minlength="6" placeholder="Min. 6 characters"
+            class="w-full px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Division Access Code</label>
+          <input id="reg-code" type="text" required placeholder="SAPPHIRE-FTR-2026"
+            class="w-full px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm font-mono" />
+        </div>
+        <p id="reg-error" class="text-xs text-rose-400 hidden"></p>
+        <p id="reg-success" class="text-xs text-emerald-400 hidden"></p>
+        <button type="submit" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition">
+          Register Division Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PROTECTED PORTAL ================= -->
+  <div id="portal-content" class="hidden">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0e0e11]/90 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#top" class="font-serif-display text-xl tracking-wide text-white">
+          Vista Land Elite <span class="italic text-blue-400">Sapphire FTR</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm text-gray-300">
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#leadership" class="hover:text-white transition">Leadership</a>
+          <a href="#pillars" class="hover:text-white transition">Division Focus</a>
+          <a href="#careers" class="hover:text-white transition">Careers</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <span id="member-badge" class="hidden sm:inline-block text-xs text-blue-300 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full"></span>
+          <button onclick="handleLogout()" class="text-xs px-3 py-1.5 rounded-lg border border-white/15 hover:border-white/35 text-gray-300 transition">
+            Lock Portal
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="max-w-6xl mx-auto px-6 pt-20 pb-20 border-b border-white/5">
+      <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-4">
+        Vista Land Elite International · Sapphire Team · FTR Division
+      </p>
+      <h1 class="font-serif-display text-4xl sm:text-6xl leading-tight text-white max-w-4xl">
+        Building Global Real Estate <span class="italic text-blue-400">Leaders & Investors</span>
+      </h1>
+      <p class="text-gray-400 text-lg max-w-2xl mt-6 leading-relaxed">
+        The official internal hub of the Sapphire Team FTR Division under Vista Land Elite International. Driving high-converting property sales, OFW investor relations, and world-class mentorship.
+      </p>
+      <div class="flex flex-wrap gap-4 mt-10">
+        <a href="#leadership" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition">
+          Meet Our Leaders
+        </a>
+        <a href="#careers" class="px-6 py-3 rounded-lg border border-white/15 hover:border-white/35 text-white text-sm font-medium transition">
+          Apply for Careers
+        </a>
+      </div>
+    </section>
+
+    <!-- About / Stats -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/5">
+      <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-3">About the Division</p>
+      <h2 class="font-serif-display text-3xl sm:text-4xl text-white mb-6">Results-driven, strategic, and built for scale.</h2>
+      <p class="text-gray-400 max-w-3xl leading-relaxed mb-12">
+        Sapphire Team FTR operates at the intersection of prime Philippine real estate and global OFW investment advisory. Backed by structured leadership, daily pipeline coaching, and a supportive team culture, we empower every member to close high-value deals and grow their career.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-2xl font-bold text-white mb-1">Elite</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider">Vista Land International Network</div>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-2xl font-bold text-white mb-1">Sapphire</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider">Flagship FTR Sales Division</div>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-2xl font-bold text-white mb-1">Global</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider">OFW & Local Investor Reach</div>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <div class="text-2xl font-bold text-white mb-1">Open</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider">Active Career Mentorship</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Showcase -->
+    <section id="leadership" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/5">
+      <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-3">Executive Leadership</p>
+      <h2 class="font-serif-display text-3xl sm:text-4xl text-white mb-12">The Pillars of Sapphire Team FTR</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 1st Leader: Third Eisma Villanueva -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/5] bg-black/40 overflow-hidden">
+            <img src="434333702_7516914624996257_5203517728056053585_n.jpg"
+                 alt="Third Eisma Villanueva - Head of Vista Land Elite"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <p class="text-xs uppercase tracking-widest text-blue-400 font-semibold">Head of Vista Land Elite</p>
+            <h3 class="font-serif-display text-2xl text-white mt-1">Third Eisma Villanueva</h3>
+            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+              Guiding the overall vision, strategic expansion, and international sales excellence of Vista Land Elite. Under his leadership, teams are empowered with high-impact strategies to dominate both local and global real estate markets.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2nd Leader: Jr Ramos -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/5] bg-black/40 overflow-hidden">
+            <img src="744955138_2529683214169827_6928721013127609396_n.jpg"
+                 alt="Jr Ramos - Boss, Vista Land Elite International"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <p class="text-xs uppercase tracking-widest text-blue-400 font-semibold">Division Boss · Leadership</p>
+            <h3 class="font-serif-display text-2xl text-white mt-1">Jr Ramos</h3>
+            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+              Leading operations, high-level negotiations, and team performance across the division. Known for hands-on executive direction and a sharp focus on turning ambitious targets into consistent, record-breaking results.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3rd Leader: MJ Alviar -->
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-[4/5] bg-gradient-to-br from-blue-950/60 to-black flex items-center justify-center overflow-hidden">
+            <!-- Replace src below with MJ Alviar's actual photo filename -->
+            <img src="mj-alviar.jpg"
+                 alt="MJ Alviar - Mother of Team Sapphire"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                 class="w-full h-full object-cover object-top" />
+            <div class="hidden flex-col items-center justify-center text-center p-6">
+              <div class="w-20 h-20 rounded-full border border-blue-400/40 bg-blue-500/10 flex items-center justify-center text-2xl font-serif-display text-blue-300 mb-3">
+                MA
+              </div>
+              <p class="text-xs text-gray-400">Upload <span class="font-mono text-gray-300">mj-alviar.jpg</span> in the same folder to display photo</p>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <p class="text-xs uppercase tracking-widest text-blue-400 font-semibold">Mother of Team Sapphire</p>
+            <h3 class="font-serif-display text-2xl text-white mt-1">MJ Alviar</h3>
+            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+              The heart and guiding force of Team Sapphire. Dedicated to nurturing talent, fostering unity, and mentoring every advisor from day one to become a confident, top-producing real estate professional.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Division Focus -->
+    <section id="pillars" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/5">
+      <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-3">What We Do</p>
+      <h2 class="font-serif-display text-3xl sm:text-4xl text-white mb-12">Sapphire FTR Division Focus</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-7">
+          <div class="text-blue-400 font-mono text-sm mb-3">01</div>
+          <h3 class="text-lg font-semibold text-white mb-2">OFW & Global Advisory</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Tailored investment consultations, virtual property tours, and flexible payment computations for overseas and local buyers.</p>
+        </div>
+        <div class="glass-card rounded-xl p-7">
+          <div class="text-blue-400 font-mono text-sm mb-3">02</div>
+          <h3 class="text-lg font-semibold text-white mb-2">High-Converting Sales Pipelines</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Structured lead qualification, CRM tracking, and daily execution sprints designed to maximize discovery calls and closings.</p>
+        </div>
+        <div class="glass-card rounded-xl p-7">
+          <div class="text-blue-400 font-mono text-sm mb-3">03</div>
+          <h3 class="text-lg font-semibold text-white mb-2">Mentorship & Team Growth</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Continuous coaching, product mastery workshops, and clear leadership pathways within Vista Land Elite International.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Careers Section -->
+    <section id="careers" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-3">Careers</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl text-white">Join Sapphire Team FTR</h2>
+          <p class="text-gray-400 mt-2 max-w-xl">Open to ambitious sales professionals, digital marketers, and aspiring real estate leaders. Everyone is welcome to apply.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-blue-500/15 text-blue-300">Open Role</span>
+            <h3 class="text-xl font-semibold text-white mt-3">Property Investment Specialist / Sales Agent</h3>
+            <p class="text-sm text-gray-400 mt-2">Handle inbound inquiries, conduct virtual presentations, and guide clients through Vista Land property investments.</p>
+          </div>
+          <div class="mt-5 text-xs text-gray-500">Commission-Based + Incentives · Metro Manila / Remote</div>
+        </div>
+        <div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-blue-500/15 text-blue-300">Open Role</span>
+            <h3 class="text-xl font-semibold text-white mt-3">Unit Manager / Team Leader</h3>
+            <p class="text-sm text-gray-400 mt-2">Build, coach, and manage a high-performing sales unit under the Sapphire Team FTR division.</p>
+          </div>
+          <div class="mt-5 text-xs text-gray-500">Leadership Override + Bonuses · Metro Manila / Global OFW</div>
+        </div>
+      </div>
+
+      <!-- Public Career Application Form -->
+      <div class="glass-card rounded-2xl p-8 max-w-3xl">
+        <h3 class="font-serif-display text-2xl text-white mb-2">Submit Your Application</h3>
+        <p class="text-sm text-gray-400 mb-6">Fill out the details below and our division leadership will reach out.</p>
+        <form onsubmit="handleCareerSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="text" required placeholder="Full Name"
+            class="px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500" />
+          <input type="email" required placeholder="Email Address"
+            class="px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500" />
+          <input type="tel" required placeholder="Mobile / Viber / WhatsApp Number"
+            class="px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500" />
+          <select required class="px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-gray-300 text-sm focus:outline-none focus:border-blue-500">
+            <option value="">Select Position...</option>
+            <option>Property Investment Specialist</option>
+            <option>Unit Manager / Team Leader</option>
+            <option>Digital Marketing & Lead Gen</option>
+            <option>Sales Operations / Admin Support</option>
+          </select>
+          <textarea rows="3" placeholder="Brief background or why you want to join Sapphire Team FTR"
+            class="sm:col-span-2 px-4 py-2.5 rounded-lg bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-blue-500"></textarea>
+          <div class="sm:col-span-2 flex items-center justify-between gap-4 pt-2">
+            <button type="submit" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition">
+              Send Application
+            </button>
+            <span id="career-msg" class="text-xs text-emerald-400 hidden">Application recorded! Our team will contact you soon.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-20 text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-blue-400 font-semibold mb-3">Get In Touch</p>
+      <h2 class="font-serif-display text-4xl sm:text-5xl text-white mb-4">Let’s work together</h2>
+      <p class="text-gray-400 max-w-xl mx-auto mb-10">
+        Whether you are a member accessing division resources, an investor exploring Vista Land properties, or a candidate ready to grow with Sapphire Team FTR—connect with us directly.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 text-sm">
+        <span class="px-5 py-2.5 rounded-full glass-card text-gray-200">📍 Metro Manila, Philippines</span>
+        <span class="px-5 py-2.5 rounded-full glass-card text-gray-200">🏢 Vista Land Elite International</span>
+        <span class="px-5 py-2.5 rounded-full glass-card text-gray-200">💎 Sapphire Team FTR Division</span>
+      </div>
+      <footer class="mt-20 pt-8 border-t border-white/10 text-xs text-gray-500">
+        © 2026 Vista Land Elite International · Sapphire Team FTR Division. All rights reserved.
+      </footer>
+    </section>
+  </div>
+
+  <!-- ================= AUTH & PORTAL LOGIC ================= -->
+  <script>
+    const DIVISION_CODE = "SAPPHIRE-FTR-2026";
+    const USERS_KEY = "ftr_division_users";
+    const SESSION_KEY = "ftr_active_member";
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById("login-form");
+      const regForm = document.getElementById("register-form");
+      const tabLogin = document.getElementById("tab-login");
+      const tabReg = document.getElementById("tab-register");
+
+      if (tab === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        tabLogin.classList.add("text-blue-400", "border-blue-400");
+        tabLogin.classList.remove("text-gray-400", "border-transparent");
+        tabReg.classList.remove("text-blue-400", "border-blue-400");
+        tabReg.classList.add("text-gray-400", "border-transparent");
+      } else {
+        regForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        tabReg.classList.add("text-blue-400", "border-blue-400");
+        tabReg.classList.remove("text-gray-400", "border-transparent");
+        tabLogin.classList.remove("text-blue-400", "border-blue-400");
+        tabLogin.classList.add("text-gray-400", "border-transparent");
+      }
+    }
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    }
+
+    function unlockPortal(displayName) {
+      document.getElementById("auth-gate").classList.add("hidden");
+      document.getElementById("portal-content").classList.remove("hidden");
+      const badge = document.getElementById("member-badge");
+      badge.textContent = "Member: " + displayName;
+      badge.classList.remove("hidden");
+      localStorage.setItem(SESSION_KEY, displayName);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const password = document.getElementById("reg-password").value;
+      const code = document.getElementById("reg-code").value.trim();
+      const errEl = document.getElementById("reg-error");
+      const okEl = document.getElementById("reg-success");
+
+      errEl.classList.add("hidden");
+      okEl.classList.add("hidden");
+
+      if (code !== DIVISION_CODE) {
+        errEl.textContent = "Invalid division access code. Contact your team leader.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        errEl.textContent = "An account with this email is already registered.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      users.push({ name, email, password });
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      okEl.textContent = "Registration successful! Signing you in...";
+      okEl.classList.remove("hidden");
+      setTimeout(() => unlockPortal(name), 700);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+      errEl.classList.add("hidden");
+
+      if (password === DIVISION_CODE) {
+        unlockPortal(email.split("@")[0] || "Division Member");
+        return;
+      }
+
+      const user = getUsers().find(u => u.email === email && u.password === password);
+      if (user) {
+        unlockPortal(user.name);
+      } else {
+        errEl.textContent = "Incorrect credentials or division passcode.";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("portal-content").classList.add("hidden");
+      document.getElementById("auth-gate").classList.remove("hidden");
+    }
+
+    function handleCareerSubmit(e) {
+      e.preventDefault();
+      document.getElementById("career-msg").classList.remove("hidden");
+      e.target.reset();
+    }
+
+    // Auto-unlock if already signed in during this browser session
+    const activeMember = localStorage.getItem(SESSION_KEY);
+    if (activeMember) unlockPortal(activeMember);
+  </script>
+</body>
+</html>
